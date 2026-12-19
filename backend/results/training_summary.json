@@ -1,0 +1,325 @@
+{
+  "created_utc": "2026-12-05T15:39:55+00:00",
+  "disclaimer": "Trained on synthetic data - not for clinical use.",
+  "fast_mode": false,
+  "train_set": {
+    "n": 3750,
+    "positives": 742,
+    "patient_ids_sha256": "667ba3b21b0721e8ab2d0c6db5daff9cfaf102fd798db0724ff098e115e88abc"
+  },
+  "target_recall": 0.9,
+  "models": {
+    "dummy": {
+      "model": "Dummy Classifier",
+      "best_params": {
+        "strategy": "prior"
+      },
+      "cv": {
+        "scheme": "RepeatedStratifiedKFold(5x5, seed=42)",
+        "n_folds": 25,
+        "roc_auc_mean": 0.5,
+        "roc_auc_std": 0.0
+      },
+      "oof": {
+        "roc_auc_pooled": 0.5021057951482479,
+        "fold_roc_auc_mean": 0.5,
+        "default_threshold_metrics": {
+          "threshold": 0.5,
+          "accuracy": 0.8021333333333334,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "f2": 0.0,
+          "roc_auc": 0.5021057951482479,
+          "confusion_matrix": {
+            "tn": 3008,
+            "fp": 0,
+            "fn": 742,
+            "tp": 0
+          },
+          "n": 3750,
+          "n_predicted_positive": 0
+        }
+      },
+      "operating_threshold": {
+        "threshold": 0.19779999999999998,
+        "target_recall": 0.9,
+        "target_met": true,
+        "oof_recall": 0.9177897574123989,
+        "oof_metrics": {
+          "threshold": 0.19779999999999998,
+          "accuracy": 0.24533333333333332,
+          "precision": 0.1973913043478261,
+          "recall": 0.9177897574123989,
+          "f1": 0.32490458015267176,
+          "f2": 0.530539108756622,
+          "roc_auc": 0.5021057951482479,
+          "confusion_matrix": {
+            "tn": 239,
+            "fp": 2769,
+            "fn": 61,
+            "tp": 681
+          },
+          "n": 3750,
+          "n_predicted_positive": 3450
+        },
+        "rule": "highest threshold with out-of-fold training recall >= target"
+      },
+      "n_candidates": 1,
+      "train_seconds": 21.7
+    },
+    "logistic_regression": {
+      "model": "Logistic Regression",
+      "best_params": {
+        "C": 0.01,
+        "class_weight": "balanced",
+        "l1_ratio": 1.0
+      },
+      "cv": {
+        "scheme": "RepeatedStratifiedKFold(5x5, seed=42)",
+        "n_folds": 25,
+        "roc_auc_mean": 0.9140795490315982,
+        "roc_auc_std": 0.011493267893126803
+      },
+      "oof": {
+        "roc_auc_pooled": 0.9136632950048746,
+        "fold_roc_auc_mean": 0.9140795490315982,
+        "default_threshold_metrics": {
+          "threshold": 0.5,
+          "accuracy": 0.7877333333333333,
+          "precision": 0.4809590973201692,
+          "recall": 0.9191374663072777,
+          "f1": 0.6314814814814815,
+          "f2": 0.7774737802097583,
+          "roc_auc": 0.9136632950048746,
+          "confusion_matrix": {
+            "tn": 2272,
+            "fp": 736,
+            "fn": 60,
+            "tp": 682
+          },
+          "n": 3750,
+          "n_predicted_positive": 1418
+        }
+      },
+      "operating_threshold": {
+        "threshold": 0.5295902231849632,
+        "target_recall": 0.9,
+        "target_met": true,
+        "oof_recall": 0.9002695417789758,
+        "oof_metrics": {
+          "threshold": 0.5295902231849632,
+          "accuracy": 0.8016,
+          "precision": 0.4992526158445441,
+          "recall": 0.9002695417789758,
+          "f1": 0.6423076923076924,
+          "f2": 0.7756618671620994,
+          "roc_auc": 0.9136632950048746,
+          "confusion_matrix": {
+            "tn": 2338,
+            "fp": 670,
+            "fn": 74,
+            "tp": 668
+          },
+          "n": 3750,
+          "n_predicted_positive": 1338
+        },
+        "rule": "highest threshold with out-of-fold training recall >= target"
+      },
+      "n_candidates": 20,
+      "train_seconds": 71.0
+    },
+    "decision_tree": {
+      "model": "Decision Tree",
+      "best_params": {
+        "class_weight": "balanced",
+        "max_depth": 3,
+        "min_samples_leaf": 50
+      },
+      "cv": {
+        "scheme": "RepeatedStratifiedKFold(5x5, seed=42)",
+        "n_folds": 25,
+        "roc_auc_mean": 0.9063224098079394,
+        "roc_auc_std": 0.012525991673191926
+      },
+      "oof": {
+        "roc_auc_pooled": 0.9050998774158399,
+        "fold_roc_auc_mean": 0.9063224098079394,
+        "default_threshold_metrics": {
+          "threshold": 0.5,
+          "accuracy": 0.7952,
+          "precision": 0.4905247813411079,
+          "recall": 0.9070080862533693,
+          "f1": 0.6367076631977294,
+          "f2": 0.7753456221198156,
+          "roc_auc": 0.9050998774158399,
+          "confusion_matrix": {
+            "tn": 2309,
+            "fp": 699,
+            "fn": 69,
+            "tp": 673
+          },
+          "n": 3750,
+          "n_predicted_positive": 1372
+        }
+      },
+      "operating_threshold": {
+        "threshold": 0.5093874181941347,
+        "target_recall": 0.9,
+        "target_met": true,
+        "oof_recall": 0.9002695417789758,
+        "oof_metrics": {
+          "threshold": 0.5093874181941347,
+          "accuracy": 0.7970666666666667,
+          "precision": 0.4929889298892989,
+          "recall": 0.9002695417789758,
+          "f1": 0.637100619933238,
+          "f2": 0.7726116123062688,
+          "roc_auc": 0.9050998774158399,
+          "confusion_matrix": {
+            "tn": 2321,
+            "fp": 687,
+            "fn": 74,
+            "tp": 668
+          },
+          "n": 3750,
+          "n_predicted_positive": 1355
+        },
+        "rule": "highest threshold with out-of-fold training recall >= target"
+      },
+      "n_candidates": 30,
+      "train_seconds": 28.6
+    },
+    "random_forest": {
+      "model": "Random Forest",
+      "best_params": {
+        "class_weight": null,
+        "max_depth": 10,
+        "min_samples_leaf": 20
+      },
+      "cv": {
+        "scheme": "RepeatedStratifiedKFold(5x5, seed=42)",
+        "n_folds": 25,
+        "roc_auc_mean": 0.9097840690489422,
+        "roc_auc_std": 0.012417253656690741
+      },
+      "oof": {
+        "roc_auc_pooled": 0.9099185639731604,
+        "fold_roc_auc_mean": 0.9097840690489422,
+        "default_threshold_metrics": {
+          "threshold": 0.5,
+          "accuracy": 0.8645333333333334,
+          "precision": 0.7096774193548387,
+          "recall": 0.5336927223719676,
+          "f1": 0.6092307692307692,
+          "f2": 0.5615428247305729,
+          "roc_auc": 0.9099185639731604,
+          "confusion_matrix": {
+            "tn": 2846,
+            "fp": 162,
+            "fn": 346,
+            "tp": 396
+          },
+          "n": 3750,
+          "n_predicted_positive": 558
+        }
+      },
+      "operating_threshold": {
+        "threshold": 0.16472009152733355,
+        "target_recall": 0.9,
+        "target_met": true,
+        "oof_recall": 0.9002695417789758,
+        "oof_metrics": {
+          "threshold": 0.16472009152733355,
+          "accuracy": 0.7909333333333334,
+          "precision": 0.4847605224963715,
+          "recall": 0.9002695417789758,
+          "f1": 0.630188679245283,
+          "f2": 0.7685227795674183,
+          "roc_auc": 0.9099185639731604,
+          "confusion_matrix": {
+            "tn": 2298,
+            "fp": 710,
+            "fn": 74,
+            "tp": 668
+          },
+          "n": 3750,
+          "n_predicted_positive": 1378
+        },
+        "rule": "highest threshold with out-of-fold training recall >= target"
+      },
+      "n_candidates": 12,
+      "train_seconds": 120.9
+    },
+    "bagging": {
+      "model": "Bagging Classifier",
+      "best_params": {
+        "estimator__max_depth": 8,
+        "max_features": 0.5,
+        "max_samples": 1.0
+      },
+      "cv": {
+        "scheme": "RepeatedStratifiedKFold(5x5, seed=42)",
+        "n_folds": 25,
+        "roc_auc_mean": 0.9055477561431213,
+        "roc_auc_std": 0.012805298839035226
+      },
+      "oof": {
+        "roc_auc_pooled": 0.9073880254630957,
+        "fold_roc_auc_mean": 0.9055477561431213,
+        "default_threshold_metrics": {
+          "threshold": 0.5,
+          "accuracy": 0.8616,
+          "precision": 0.7001795332136446,
+          "recall": 0.5256064690026954,
+          "f1": 0.6004618937644342,
+          "f2": 0.5531914893617021,
+          "roc_auc": 0.9073880254630957,
+          "confusion_matrix": {
+            "tn": 2841,
+            "fp": 167,
+            "fn": 352,
+            "tp": 390
+          },
+          "n": 3750,
+          "n_predicted_positive": 557
+        }
+      },
+      "operating_threshold": {
+        "threshold": 0.17776876998351585,
+        "target_recall": 0.9,
+        "target_met": true,
+        "oof_recall": 0.9002695417789758,
+        "oof_metrics": {
+          "threshold": 0.17776876998351585,
+          "accuracy": 0.7890666666666667,
+          "precision": 0.48231046931407945,
+          "recall": 0.9002695417789758,
+          "f1": 0.6281147155618242,
+          "f2": 0.7672869285550196,
+          "roc_auc": 0.9073880254630957,
+          "confusion_matrix": {
+            "tn": 2291,
+            "fp": 717,
+            "fn": 74,
+            "tp": 668
+          },
+          "n": 3750,
+          "n_predicted_positive": 1385
+        },
+        "rule": "highest threshold with out-of-fold training recall >= target"
+      },
+      "n_candidates": 8,
+      "train_seconds": 119.4
+    }
+  },
+  "recommended_model": {
+    "model_key": "logistic_regression",
+    "model": "Logistic Regression",
+    "equivalent_by_cv_roc_auc": [
+      "Logistic Regression"
+    ],
+    "one_standard_error": 0.0022986535786253606,
+    "rule": "highest mean CV ROC-AUC (training only); models within 1 SE treated as equivalent; tie-break: highest out-of-fold F2 at operating threshold, then simplicity"
+  }
+}

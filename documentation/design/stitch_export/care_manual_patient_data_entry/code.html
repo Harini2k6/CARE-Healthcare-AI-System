@@ -1,0 +1,476 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CARE — Manual Patient Data Entry</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D9468F',
+        'on-accent': '#161616',
+        'accent-container': '#FCE7F3',
+        'on-accent-container': '#831843',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#6233BA',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7B4FD4',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#66558B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAE1FF',
+        'light-on-secondary-container': '#2D1B4E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF6FD',
+        'light-on-background': '#231942',
+        'light-surface': '#FFFDFB',
+        'light-on-surface': '#231942',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F1FD',
+        'light-surface-container': '#F1E8FA',
+        'light-surface-container-high': '#E7DCF7',
+        'light-on-surface-variant': '#554B6E',
+        'light-outline': '#7B7485',
+        'light-outline-variant': '#D6CBE8',
+        'dark-primary': '#D2BCFF',
+        'dark-on-primary': '#3E008F',
+        'dark-primary-container': '#7B4FD4',
+        'dark-on-primary-container': '#F2E8FF',
+        'dark-secondary': '#D1BDF9',
+        'dark-on-secondary': '#372759',
+        'dark-secondary-container': '#504074',
+        'dark-on-secondary-container': '#EADDFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15121A',
+        'dark-on-background': '#E7E0EC',
+        'dark-surface': '#1D1924',
+        'dark-on-surface': '#E7E0EC',
+        'dark-surface-container-lowest': '#0F0D15',
+        'dark-surface-container-low': '#211D29',
+        'dark-surface-container': '#282332',
+        'dark-surface-container-high': '#332D3F',
+        'dark-on-surface-variant': '#CCC3D5',
+        'dark-outline': '#958E9F',
+        'dark-outline-variant': '#4A4453',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .clay-bg {
+      background: radial-gradient(circle at 12% 18%, rgba(234, 225, 255, 0.7) 0%, transparent 45%),
+                  radial-gradient(circle at 88% 82%, rgba(252, 231, 243, 0.55) 0%, transparent 42%),
+                  #FBF6FD;
+    }
+    .clay-card {
+      box-shadow: 0 14px 32px -8px rgba(98, 51, 186, 0.12), 0 4px 10px -2px rgba(35, 25, 66, 0.04), inset 0 2px 4px rgba(255, 255, 255, 0.95), inset 0 -3px 6px rgba(98, 51, 186, 0.05);
+    }
+    .clay-nav-pill {
+      box-shadow: 0 12px 28px -8px rgba(98, 51, 186, 0.14), inset 0 2px 4px rgba(255, 255, 255, 0.95), inset 0 -2px 5px rgba(98, 51, 186, 0.05);
+    }
+    .clay-input {
+      box-shadow: inset 0 2px 5px rgba(98, 51, 186, 0.07), 0 1px 2px rgba(255, 255, 255, 0.8);
+    }
+    .clay-btn-primary {
+      background: linear-gradient(180deg, #8B5CF6 0%, #6233BA 100%);
+      box-shadow: 0 10px 22px -6px rgba(98, 51, 186, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.4), inset 0 -3px 5px rgba(45, 16, 102, 0.35);
+    }
+    .clay-btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 26px -6px rgba(98, 51, 186, 0.5), inset 0 2px 3px rgba(255, 255, 255, 0.45), inset 0 -3px 5px rgba(45, 16, 102, 0.35);
+    }
+    .clay-btn-secondary {
+      box-shadow: 0 8px 18px -6px rgba(98, 51, 186, 0.14), inset 0 2px 4px rgba(255, 255, 255, 0.95), inset 0 -2px 4px rgba(98, 51, 186, 0.06);
+    }
+    .clay-mascot-mini {
+      background: linear-gradient(145deg, #F1E8FA 0%, #FFFDFB 100%);
+      box-shadow: 0 10px 24px -8px rgba(98, 51, 186, 0.16), inset 0 2px 4px rgba(255, 255, 255, 0.95);
+    }
+  </style>
+</head>
+<body class="clay-bg text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Top Navigation Bar -->
+    <header class="w-full max-w-[1360px] mx-auto px-4 sm:px-6 pt-5 pb-2 relative z-30">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <a href="../dashboard/Dashboard.html" class="clay-nav-pill bg-light-surface rounded-full px-4 py-2.5 flex items-center gap-3 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+          <div class="w-10 h-10 rounded-full bg-light-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-light-primary text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">CARE</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant leading-tight" data-design-text-token="body-sm">Post-Partum Anemia Prediction</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="clay-nav-pill bg-light-surface rounded-full p-1.5 flex items-center gap-1 order-3 lg:order-2 w-full lg:w-auto justify-center">
+          <a href="../dashboard/Dashboard.html" class="text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low rounded-full px-5 py-2.5 flex items-center gap-2 font-headline text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../models/Models.html" class="text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low rounded-full px-5 py-2.5 flex items-center gap-2 font-headline text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">layers</span>
+            <span data-design-text-token="label-lg">Models</span>
+          </a>
+          <a href="../history/History.html" class="text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low rounded-full px-5 py-2.5 flex items-center gap-2 font-headline text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg">History</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 order-2 lg:order-3">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="clay-btn-secondary relative w-11 h-11 rounded-full bg-light-surface text-light-on-surface inline-flex items-center justify-center transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Status ready" class="w-2.5 h-2.5 rounded-full bg-accent absolute top-2.5 right-2.5"></span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Clinician profile" class="clay-btn-secondary w-11 h-11 rounded-full bg-light-surface text-light-primary inline-flex items-center justify-center transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Form Container -->
+    <main class="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
+
+      <!-- Page Heading + Small Reserved Mascot Placeholder -->
+      <section class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-col gap-2">
+          <a href="../dashboard/Dashboard.html" class="inline-flex items-center gap-1.5 text-light-primary font-headline text-label-lg hover:underline w-fit">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Back to Dashboard</span>
+          </a>
+          <h1 class="font-headline text-display-lg-mobile sm:text-display-lg text-light-on-background text-balance" data-design-text-token="display-lg">
+            Manual Patient Data Entry
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+            Enter the 10 pregnancy-related clinical measurements below. Postpartum T3 hemoglobin is excluded as it defines the study outcome rather than a prediction input.
+          </p>
+        </div>
+
+        <!-- Small Reserved Mascot Placeholder -->
+        <aside aria-label="Reserved 3D Mascot Display Area" data-mascot-slot="manual-entry-header" data-mascot-state="idle" class="clay-mascot-mini rounded-xl px-5 py-4 w-full md:w-64 shrink-0 flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-full bg-light-surface-container-low border border-light-outline-variant/70 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-light-primary/60 text-[22px]" aria-hidden="true">deployed_code</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">3D Mascot Slot</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">GLB container reserved</span>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Form Error Banner (Displayed on page without navigating away if validation/backend error occurs) -->
+      <div id="form-error-banner" role="alert" class="hidden clay-card bg-light-error-container text-light-on-error-container rounded-xl p-4 items-center gap-3">
+        <span class="material-symbols-outlined text-[22px] shrink-0" aria-hidden="true">error</span>
+        <div class="flex flex-col">
+          <span class="font-headline text-label-lg" data-design-text-token="label-lg">Please check your clinical entries</span>
+          <span id="form-error-summary" class="font-body text-body-sm" data-design-text-token="body-sm">All 10 required fields must contain valid positive numeric values.</span>
+        </div>
+      </div>
+
+      <form id="manual-entry-form" novalidate class="flex flex-col gap-6">
+
+        <!-- Section A: Patient Information -->
+        <section class="clay-card bg-light-surface rounded-xl p-6 flex flex-col gap-4">
+          <header class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_outline</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Section A: Patient Information</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Baseline maternal demographic feature</p>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                Age <span class="text-light-error">*</span>
+              </span>
+              <div class="relative flex items-center">
+                <input id="field-age" name="age" type="number" min="12" max="65" step="1" required placeholder="e.g., 28" class="clay-input w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-4 py-3 pr-16 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <span class="absolute right-4 font-mono text-mono-sm text-light-on-surface-variant pointer-events-none" data-design-text-token="mono-sm">years</span>
+              </div>
+              <span class="field-error hidden font-body text-body-sm text-light-error" data-design-text-token="body-sm">Enter a valid maternal age (12–65).</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Section B: Blood Parameters -->
+        <section class="clay-card bg-light-surface rounded-xl p-6 flex flex-col gap-4">
+          <header class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-md bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bloodtype</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Section B: Blood Parameters</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Complete blood count indices measured during pregnancy</p>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- RBC -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">RBC <span class="text-light-error">*</span></span>
+              <div class="relative flex items-center">
+                <input id="field-rbc" name="rbc" type="number" step="0.01" min="0.1" required placeholder="e.g., 4.25" class="clay-input w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-4 py-3 pr-20 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <span class="absolute right-4 font-mono text-mono-sm text-light-on-surface-variant pointer-events-none" data-design-text-token="mono-sm">10⁶/µL</span>
+              </div>
+              <span class="field-error hidden font-body text-body-sm text-light-error" data-design-text-token="body-sm">Enter a valid RBC count.</span>
+            </label>
+
+            <!-- HGB -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">HGB <span class="text-light-error">*</span></span>
+              <div class="relative flex items-center">
+                <input id="field-hgb" name="hgb" type="number" step="0.1" min="0.1" required placeholder="e.g., 11.8" class="clay-input w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-4 py-3 pr-16 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <span class="absolute right-4 font-mono text-mono-sm text-light-on-surface-variant pointer-events-none" data-design-text-token="mono-sm">g/dL</span>
+              </div>
+              <span class="field-error hidden font-body text-body-sm text-light-error" data-design-text-token="body-sm">Enter a valid hemoglobin value.</span>
+            </label>
+
+            <!-- HCT -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">HCT <span class="text-light-error">*</span></span>
+              <div class="relative flex items-center">
+                <input id="field-hct" name="hct" type="number" step="0.1" min="0.1" max="100" required placeholder="e.g., 35.4" class="clay-input w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-4 py-3 pr-12 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <span class="absolute right-4 font-mono text-mono-sm text-light-on-surface-variant pointer-events-none" data-design-text-token="mono-sm">%</span>
+              </div>
+              <span class="field-error hidden font-body text-body-sm text-light-error" data-design-text-token="body-sm">Enter a valid hematocrit percentage.</span>
+            </label>
+
+            <!-- MCV -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">MCV <span class="text-light-error">*</span></span>
+              <div class="relative flex items-center">
+                <input id="field-mcv" name="mcv" type="number" step="0.1" min="1" required placeholder="e.g., 86.2" class="clay-input w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-4 py-3 pr-12 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <span class="absolute right-4 font-mono text-mono-sm text-light-on-surface-variant pointer-events-none" data-design-text-token="mono-sm">fL</span>
+              </div>
+              <span class="field-error hidden font-body text-body-sm text-light-error" data-design-text-token="body-sm">Enter a valid MCV value.</span>
+            </label>
+
+            <!-- MCH -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">MCH <span class="text-light-error">*</span></span>
+              <div class="relative flex items-center">
+                <input id="field-mch" name="mch" type="number" step="0.1" min="1" required placeholder="e.g., 28.5" class="clay-input w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-4 py-3 pr-12 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <span class="absolute right-4 font-mono text-mono-sm text-light-on-surface-variant pointer-events-none" data-design-text-token="mono-sm">pg</span>
+              </div>
+              <span class="field-error hidden font-body text-body-sm text-light-error" data-design-text-token="body-sm">Enter a valid MCH value.</span>
+            </label>
+
+            <!-- MCHC -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">MCHC <span class="text-light-error">*</span></span>
+              <div class="relative flex items-center">
+                <input id="field-mchc" name="mchc" type="number" step="0.1" min="1" required placeholder="e.g., 33.1" class="clay-input w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-4 py-3 pr-16 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <span class="absolute right-4 font-mono text-mono-sm text-light-on-surface-variant pointer-events-none" data-design-text-token="mono-sm">g/dL</span>
+              </div>
+              <span class="field-error hidden font-body text-body-sm text-light-error" data-design-text-token="body-sm">Enter a valid MCHC value.</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Section C: Iron Parameters -->
+        <section class="clay-card bg-light-surface rounded-xl p-6 flex flex-col gap-4">
+          <header class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">science</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Section C: Iron Parameters</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pregnancy-period iron metabolism biomarkers</p>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Serum Iron -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Serum Iron <span class="text-light-error">*</span></span>
+              <div class="relative flex items-center">
+                <input id="field-serum-iron" name="serum_iron" type="number" step="0.1" min="0.1" required placeholder="e.g., 78.0" class="clay-input w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-4 py-3 pr-16 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <span class="absolute right-4 font-mono text-mono-sm text-light-on-surface-variant pointer-events-none" data-design-text-token="mono-sm">µg/dL</span>
+              </div>
+              <span class="field-error hidden font-body text-body-sm text-light-error" data-design-text-token="body-sm">Enter a valid Serum Iron value.</span>
+            </label>
+
+            <!-- Transferrin -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Transferrin <span class="text-light-error">*</span></span>
+              <div class="relative flex items-center">
+                <input id="field-transferrin" name="transferrin" type="number" step="0.1" min="0.1" required placeholder="e.g., 265.0" class="clay-input w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-4 py-3 pr-20 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <span class="absolute right-4 font-mono text-mono-sm text-light-on-surface-variant pointer-events-none" data-design-text-token="mono-sm">mg/dL</span>
+              </div>
+              <span class="field-error hidden font-body text-body-sm text-light-error" data-design-text-token="body-sm">Enter a valid Transferrin value.</span>
+            </label>
+
+            <!-- Ferritin -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Ferritin <span class="text-light-error">*</span></span>
+              <div class="relative flex items-center">
+                <input id="field-ferritin" name="ferritin" type="number" step="0.1" min="0.1" required placeholder="e.g., 32.0" class="clay-input w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-4 py-3 pr-20 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <span class="absolute right-4 font-mono text-mono-sm text-light-on-surface-variant pointer-events-none" data-design-text-token="mono-sm">ng/mL</span>
+              </div>
+              <span class="field-error hidden font-body text-body-sm text-light-error" data-design-text-token="body-sm">Enter a valid Ferritin value.</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Form Actions -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2 pb-6">
+          <button id="btn-reset-form" type="reset" class="clay-btn-secondary bg-light-surface text-light-on-surface-variant rounded-full px-6 py-3 font-headline text-label-lg transition-transform duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Clear Fields</span>
+          </button>
+
+          <button id="btn-submit-manual" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="clay-btn-primary text-light-on-primary rounded-full px-10 py-3.5 inline-flex items-center justify-center gap-2.5 font-headline text-title-md transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span id="manual-run-icon" class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            <span id="manual-run-label" data-design-text-token="title-md">RUN ANALYSIS</span>
+          </button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('manual-entry-form');
+      const errorBanner = document.getElementById('form-error-banner');
+      const errorSummary = document.getElementById('form-error-summary');
+      const submitBtn = document.getElementById('btn-submit-manual');
+      const runIcon = document.getElementById('manual-run-icon');
+      const runLabel = document.getElementById('manual-run-label');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inputs = form.querySelectorAll('input[type="number"]');
+        let hasError = false;
+
+        inputs.forEach((input) => {
+          const label = input.closest('label');
+          const errEl = label.querySelector('.field-error');
+          const val = parseFloat(input.value);
+          const min = input.min ? parseFloat(input.min) : 0;
+          const max = input.max ? parseFloat(input.max) : Infinity;
+
+          if (!input.value || Number.isNaN(val) || val < min || val > max) {
+            hasError = true;
+            input.setAttribute('aria-invalid', 'true');
+            input.classList.add('border-light-error');
+            errEl.classList.remove('hidden');
+          } else {
+            input.removeAttribute('aria-invalid');
+            input.classList.remove('border-light-error');
+            errEl.classList.add('hidden');
+          }
+        });
+
+        if (hasError) {
+          errorBanner.classList.remove('hidden');
+          errorBanner.classList.add('flex');
+          errorSummary.textContent = 'Please complete all 10 required clinical measurements with valid numeric values.';
+          return;
+        }
+
+        errorBanner.classList.add('hidden');
+        errorBanner.classList.remove('flex');
+        submitBtn.disabled = true;
+        runIcon.textContent = 'sync';
+        runIcon.classList.add('animate-spin');
+        runLabel.textContent = 'PROCESSING...';
+
+        // Intended workflow hook: send validated 10-feature payload to existing backend API,
+        // then navigate back to ../dashboard/Dashboard.html on success or display error here.
+      });
+
+      form.addEventListener('reset', () => {
+        errorBanner.classList.add('hidden');
+        errorBanner.classList.remove('flex');
+        form.querySelectorAll('.field-error').forEach((el) => el.classList.add('hidden'));
+        form.querySelectorAll('input').forEach((input) => {
+          input.removeAttribute('aria-invalid');
+          input.classList.remove('border-light-error');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

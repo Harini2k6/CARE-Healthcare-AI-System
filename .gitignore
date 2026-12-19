@@ -1,0 +1,52 @@
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# React / Node
+node_modules/
+dist/
+build/
+
+# IDE and temporary files
+.vscode/
+.idea/
+.DS_Store
+
+# Generated files
+*.log
+.pytest_cache/
+.mypy_cache/
+# Reference and local configuration folders
+reference_projects/
+.claude/
+# CARE generated runtime data
+backend/runs/
+backend/uploads/
+# Python virtual environment (backend)
+backend/.venv/
+backend/venv/
+
+# Python environment variables
+.env
+.env.*
+!.env.example
+
+# Model and sensitive key files
+*.pem
+*.key
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Database files
+*.sqlite3
+*.db

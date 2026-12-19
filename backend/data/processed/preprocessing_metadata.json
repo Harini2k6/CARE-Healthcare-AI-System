@@ -1,0 +1,104 @@
+{
+  "created_utc": "2026-12-05T15:11:55+00:00",
+  "care_ml_version": "0.3.0",
+  "python": "3.13.7",
+  "sklearn": "1.9.1",
+  "pandas": "3.1.0",
+  "numpy": "2.5.4",
+  "source": {
+    "path": "C:\\CARE\\dataset\\Complete Pregnant patients - Synthetic Dataset.xlsx",
+    "sheet": "dataset_en",
+    "sha256_before": "d77fc4e311b16da600a3cac841e88669def381fa846b98311d9801ff4f3edad9",
+    "sha256_after": "d77fc4e311b16da600a3cac841e88669def381fa846b98311d9801ff4f3edad9",
+    "unchanged": true
+  },
+  "validation": {
+    "column_order_matches": true,
+    "unique_patient_ids": 5000,
+    "duplicate_rows": 0,
+    "target_positives": 989,
+    "target_negatives": 4011,
+    "target_prevalence": 0.1978,
+    "target_disagreements_with_postpartum_anemia": 0,
+    "missing_in_required_inputs": {
+      "cervical_cytology_status": 257,
+      "AUDIT_result": 335
+    },
+    "n_missing_cells_total": 17376
+  },
+  "random_seed": 42,
+  "test_size": 0.25,
+  "class_distribution": {
+    "all": {
+      "n": 5000,
+      "positives": 989,
+      "negatives": 4011,
+      "prevalence": 0.1978
+    },
+    "train": {
+      "n": 3750,
+      "positives": 742,
+      "negatives": 3008,
+      "prevalence": 0.1979
+    },
+    "test": {
+      "n": 1250,
+      "positives": 247,
+      "negatives": 1003,
+      "prevalence": 0.1976
+    }
+  },
+  "n_model_features": 77,
+  "missing_before_preprocessing": {
+    "train": {
+      "cervical_cytology_status": 205,
+      "AUDIT_result": 250
+    },
+    "test": {
+      "cervical_cytology_status": 52,
+      "AUDIT_result": 85
+    }
+  },
+  "preprocessing_dry_run": {
+    "expected_output_columns": 89,
+    "scaled": {
+      "train_shape": [
+        3750,
+        89
+      ],
+      "test_shape": [
+        1250,
+        89
+      ],
+      "train_missing_after": 0,
+      "test_missing_after": 0,
+      "all_finite": true
+    },
+    "unscaled": {
+      "train_shape": [
+        3750,
+        89
+      ],
+      "test_shape": [
+        1250,
+        89
+      ],
+      "train_missing_after": 0,
+      "test_missing_after": 0,
+      "all_finite": true
+    },
+    "cv": {
+      "scheme": "RepeatedStratifiedKFold(5x5)",
+      "n_folds": 25,
+      "folds_without_missing_after_preprocessing": 25
+    },
+    "scaling_by_algorithm": {
+      "logistic_regression": true,
+      "dummy": false,
+      "decision_tree": false,
+      "random_forest": false,
+      "bagging": false
+    }
+  },
+  "disclaimer": "Trained on synthetic data - not for clinical use."
+}

@@ -1,0 +1,147 @@
+{
+  "created_utc": "2026-12-05T15:41:48+00:00",
+  "disclaimer": "Trained on synthetic data - not for clinical use.",
+  "test_set": {
+    "n": 1250,
+    "positives": 247
+  },
+  "operating_threshold_fn_analysis": {
+    "dummy": {
+      "fn": 0,
+      "positives": 247,
+      "miss_rate": 0.0,
+      "fn_postpartum_hb_median": null,
+      "fn_near_threshold_9_5_to_9_9": 0,
+      "fn_moderate_or_worse_lt_9_0": 0,
+      "fn_hb_t3_median": null,
+      "fn_hb_t3_ge_11": 0,
+      "fn_by_delivery_type": {},
+      "miss_rate_by_delivery_type": {
+        "assisted_vaginal": 0.0,
+        "cesarean": 0.0,
+        "vaginal": 0.0
+      },
+      "fn_probability_median": null
+    },
+    "logistic_regression": {
+      "fn": 28,
+      "positives": 247,
+      "miss_rate": 0.11336032388663968,
+      "fn_postpartum_hb_median": 9.8,
+      "fn_near_threshold_9_5_to_9_9": 25,
+      "fn_moderate_or_worse_lt_9_0": 0,
+      "fn_hb_t3_median": 11.3,
+      "fn_hb_t3_ge_11": 28,
+      "fn_by_delivery_type": {
+        "cesarean": 16,
+        "vaginal": 10,
+        "assisted_vaginal": 2
+      },
+      "miss_rate_by_delivery_type": {
+        "assisted_vaginal": 0.09523809523809523,
+        "cesarean": 0.1553398058252427,
+        "vaginal": 0.08130081300813008
+      },
+      "fn_probability_median": 0.4454306668931339
+    },
+    "decision_tree": {
+      "fn": 20,
+      "positives": 247,
+      "miss_rate": 0.08097165991902834,
+      "fn_postpartum_hb_median": 9.8,
+      "fn_near_threshold_9_5_to_9_9": 18,
+      "fn_moderate_or_worse_lt_9_0": 0,
+      "fn_hb_t3_median": 11.4,
+      "fn_hb_t3_ge_11": 20,
+      "fn_by_delivery_type": {
+        "cesarean": 11,
+        "vaginal": 8,
+        "assisted_vaginal": 1
+      },
+      "miss_rate_by_delivery_type": {
+        "assisted_vaginal": 0.047619047619047616,
+        "cesarean": 0.10679611650485436,
+        "vaginal": 0.06504065040650407
+      },
+      "fn_probability_median": 0.2591657797374697
+    },
+    "random_forest": {
+      "fn": 28,
+      "positives": 247,
+      "miss_rate": 0.11336032388663968,
+      "fn_postpartum_hb_median": 9.8,
+      "fn_near_threshold_9_5_to_9_9": 25,
+      "fn_moderate_or_worse_lt_9_0": 0,
+      "fn_hb_t3_median": 11.3,
+      "fn_hb_t3_ge_11": 28,
+      "fn_by_delivery_type": {
+        "cesarean": 16,
+        "vaginal": 10,
+        "assisted_vaginal": 2
+      },
+      "miss_rate_by_delivery_type": {
+        "assisted_vaginal": 0.09523809523809523,
+        "cesarean": 0.1553398058252427,
+        "vaginal": 0.08130081300813008
+      },
+      "fn_probability_median": 0.08870359102665895
+    },
+    "bagging": {
+      "fn": 27,
+      "positives": 247,
+      "miss_rate": 0.10931174089068826,
+      "fn_postpartum_hb_median": 9.8,
+      "fn_near_threshold_9_5_to_9_9": 25,
+      "fn_moderate_or_worse_lt_9_0": 0,
+      "fn_hb_t3_median": 11.3,
+      "fn_hb_t3_ge_11": 27,
+      "fn_by_delivery_type": {
+        "cesarean": 16,
+        "vaginal": 9,
+        "assisted_vaginal": 2
+      },
+      "miss_rate_by_delivery_type": {
+        "assisted_vaginal": 0.09523809523809523,
+        "cesarean": 0.1553398058252427,
+        "vaginal": 0.07317073170731707
+      },
+      "fn_probability_median": 0.0994642162173653
+    },
+    "clinical_rule_hb_t3_lt_11": {
+      "fn": 49,
+      "positives": 247,
+      "miss_rate": 0.19838056680161945,
+      "fn_postpartum_hb_median": 9.7,
+      "fn_near_threshold_9_5_to_9_9": 40,
+      "fn_moderate_or_worse_lt_9_0": 0,
+      "fn_hb_t3_median": 11.2,
+      "fn_hb_t3_ge_11": 49,
+      "fn_by_delivery_type": {
+        "cesarean": 28,
+        "vaginal": 19,
+        "assisted_vaginal": 2
+      },
+      "miss_rate_by_delivery_type": {
+        "assisted_vaginal": 0.09523809523809523,
+        "cesarean": 0.27184466019417475,
+        "vaginal": 0.15447154471544716
+      }
+    },
+    "overlap": {
+      "models_compared": [
+        "logistic_regression",
+        "decision_tree",
+        "random_forest",
+        "bagging"
+      ],
+      "missed_by_all_four_ml_models": 17,
+      "missed_by_any_ml_model": 34,
+      "shared_fn_postpartum_hb_median": 9.8,
+      "shared_fn_delivery_type": {
+        "cesarean": 10,
+        "vaginal": 6,
+        "assisted_vaginal": 1
+      }
+    }
+  }
+}

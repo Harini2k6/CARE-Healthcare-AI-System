@@ -1,0 +1,45 @@
+{
+  "disclaimer": "Trained on synthetic data - not for clinical use.",
+  "recommended_model": {
+    "model_key": "logistic_regression",
+    "model": "Logistic Regression",
+    "equivalent_by_cv_roc_auc": [
+      "Logistic Regression"
+    ],
+    "one_standard_error": 0.0022986535786253606,
+    "rule": "highest mean CV ROC-AUC (training only); models within 1 SE treated as equivalent; tie-break: highest out-of-fold F2 at operating threshold, then simplicity"
+  },
+  "models": {
+    "dummy": {
+      "file": "dummy.joblib",
+      "metadata": "dummy_metadata.json",
+      "display_name": "Dummy Classifier",
+      "operating_threshold": 0.19779999999999998
+    },
+    "logistic_regression": {
+      "file": "logistic_regression.joblib",
+      "metadata": "logistic_regression_metadata.json",
+      "display_name": "Logistic Regression",
+      "operating_threshold": 0.5295902231849632
+    },
+    "decision_tree": {
+      "file": "decision_tree.joblib",
+      "metadata": "decision_tree_metadata.json",
+      "display_name": "Decision Tree",
+      "operating_threshold": 0.5093874181941347
+    },
+    "random_forest": {
+      "file": "random_forest.joblib",
+      "metadata": "random_forest_metadata.json",
+      "display_name": "Random Forest",
+      "operating_threshold": 0.16472009152733355
+    },
+    "bagging": {
+      "file": "bagging.joblib",
+      "metadata": "bagging_metadata.json",
+      "display_name": "Bagging Classifier",
+      "operating_threshold": 0.17776876998351585
+    }
+  },
+  "input": "DataFrame with the 77 features listed in feature_schema.json (build with care_ml.features.build_feature_frame)"
+}

@@ -1,0 +1,120 @@
+{
+  "created_utc": "2026-12-05T15:41:48+00:00",
+  "disclaimer": "Trained on synthetic data - not for clinical use.",
+  "test_set": {
+    "n": 1250,
+    "positives": 247
+  },
+  "note": "'best_on_test' entries describe test results and were not used to choose any model. The recommended model was selected using training cross-validation only.",
+  "best_on_test": {
+    "roc_auc": {
+      "value": 0.9190888871846,
+      "models": [
+        "Logistic Regression"
+      ],
+      "keys": [
+        "logistic_regression"
+      ]
+    },
+    "recall_operating": {
+      "value": 1.0,
+      "models": [
+        "Dummy Classifier"
+      ],
+      "keys": [
+        "dummy"
+      ]
+    },
+    "f1_operating": {
+      "value": 0.6357039187227866,
+      "models": [
+        "Logistic Regression"
+      ],
+      "keys": [
+        "logistic_regression"
+      ]
+    },
+    "f2_operating": {
+      "value": 0.7657342657342657,
+      "models": [
+        "Logistic Regression"
+      ],
+      "keys": [
+        "logistic_regression"
+      ]
+    },
+    "f1_default": {
+      "value": 0.6383928571428571,
+      "models": [
+        "Random Forest"
+      ],
+      "keys": [
+        "random_forest"
+      ]
+    },
+    "recall_default": {
+      "value": 0.9190283400809717,
+      "models": [
+        "Decision Tree"
+      ],
+      "keys": [
+        "decision_tree"
+      ]
+    },
+    "f2_default": {
+      "value": 0.7681849082256968,
+      "models": [
+        "Logistic Regression"
+      ],
+      "keys": [
+        "logistic_regression"
+      ]
+    },
+    "fewest_false_negatives_operating": {
+      "value": 0,
+      "models": [
+        "Dummy Classifier"
+      ]
+    }
+  },
+  "false_negatives_operating": {
+    "Dummy Classifier": 0,
+    "Logistic Regression": 28,
+    "Decision Tree": 20,
+    "Random Forest": 28,
+    "Bagging Classifier": 27
+  },
+  "false_negatives_default": {
+    "Dummy Classifier": 247,
+    "Logistic Regression": 21,
+    "Decision Tree": 20,
+    "Random Forest": 104,
+    "Bagging Classifier": 115
+  },
+  "reference_rule_false_negatives": 49,
+  "recommended_model": {
+    "model_key": "logistic_regression",
+    "model": "Logistic Regression",
+    "equivalent_by_cv_roc_auc": [
+      "Logistic Regression"
+    ],
+    "one_standard_error": 0.0022986535786253606,
+    "rule": "highest mean CV ROC-AUC (training only); models within 1 SE treated as equivalent; tie-break: highest out-of-fold F2 at operating threshold, then simplicity"
+  },
+  "fn_overlap": {
+    "models_compared": [
+      "logistic_regression",
+      "decision_tree",
+      "random_forest",
+      "bagging"
+    ],
+    "missed_by_all_four_ml_models": 17,
+    "missed_by_any_ml_model": 34,
+    "shared_fn_postpartum_hb_median": 9.8,
+    "shared_fn_delivery_type": {
+      "cesarean": 10,
+      "vaginal": 6,
+      "assisted_vaginal": 1
+    }
+  }
+}

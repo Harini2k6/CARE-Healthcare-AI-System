@@ -1,0 +1,88 @@
+{
+  "created_utc": "2026-12-05T15:41:48+00:00",
+  "disclaimer": "Trained on synthetic data - not for clinical use.",
+  "test_set": {
+    "n": 1250,
+    "positives": 247
+  },
+  "confusion_matrices": {
+    "dummy": {
+      "default_threshold": {
+        "tn": 1003,
+        "fp": 0,
+        "fn": 247,
+        "tp": 0
+      },
+      "operating_threshold": {
+        "tn": 0,
+        "fp": 1003,
+        "fn": 0,
+        "tp": 247
+      }
+    },
+    "logistic_regression": {
+      "default_threshold": {
+        "tn": 746,
+        "fp": 257,
+        "fn": 21,
+        "tp": 226
+      },
+      "operating_threshold": {
+        "tn": 780,
+        "fp": 223,
+        "fn": 28,
+        "tp": 219
+      }
+    },
+    "decision_tree": {
+      "default_threshold": {
+        "tn": 735,
+        "fp": 268,
+        "fn": 20,
+        "tp": 227
+      },
+      "operating_threshold": {
+        "tn": 735,
+        "fp": 268,
+        "fn": 20,
+        "tp": 227
+      }
+    },
+    "random_forest": {
+      "default_threshold": {
+        "tn": 945,
+        "fp": 58,
+        "fn": 104,
+        "tp": 143
+      },
+      "operating_threshold": {
+        "tn": 758,
+        "fp": 245,
+        "fn": 28,
+        "tp": 219
+      }
+    },
+    "bagging": {
+      "default_threshold": {
+        "tn": 937,
+        "fp": 66,
+        "fn": 115,
+        "tp": 132
+      },
+      "operating_threshold": {
+        "tn": 762,
+        "fp": 241,
+        "fn": 27,
+        "tp": 220
+      }
+    },
+    "clinical_rule_hb_t3_lt_11": {
+      "operating_threshold": {
+        "tn": 869,
+        "fp": 134,
+        "fn": 49,
+        "tp": 198
+      }
+    }
+  }
+}
